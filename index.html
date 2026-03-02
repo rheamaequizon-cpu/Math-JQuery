@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Math in jQuery</title>
+    
+    <!-- jQuery CDN -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        input, select {
+            padding: 5px;
+            margin: 5px;
+        }
+
+        button {
+            padding: 5px 10px;
+            margin-top: 10px;
+        }
+
+        #result {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Math in jQuery</h2>
+
+<label>First Number:</label>
+<input type="number" id="num1">
+
+<select id="operator">
+    <option value="+">+</option>
+    <option value="-">-</option>
+    <option value="*">*</option>
+    <option value="/">/</option>
+</select>
+
+<label>Second Number:</label>
+<input type="number" id="num2">
+
+<br>
+
+<button id="solveBtn">Solve</button>
+
+<p id="result"></p>
+
+<script>
+$(document).ready(function(){
+
+    // No result shown at first
+    $("#result").hide();
+
+    $("#solveBtn").click(function(){
+
+        var num1 = parseFloat($("#num1").val());
+        var num2 = parseFloat($("#num2").val());
+        var operator = $("#operator").val();
+        var answer;
+
+        if (isNaN(num1) || isNaN(num2)) {
+            alert("Please enter both numbers.");
+            return;
+        }
+
+        if (operator === "+") {
+            answer = num1 + num2;
+        } 
+        else if (operator === "-") {
+            answer = num1 - num2;
+        } 
+        else if (operator === "*") {
+            answer = num1 * num2;
+        } 
+        else if (operator === "/") {
+            if (num2 === 0) {
+                alert("Cannot divide by zero.");
+                return;
+            }
+            answer = num1 / num2;
+        }
+
+        $("#result").text("Result: " + answer);
+        $("#result").show();
+    });
+
+});
+</script>
+
+</body>
+</html>
